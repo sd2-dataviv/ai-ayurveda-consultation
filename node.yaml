@@ -1,0 +1,73 @@
+# WorkflowHub descriptor. No `path` and no inputs/outputs: this is an APPLICATION (something people open), not a
+# node. The parts and how they start are in docker-compose.yml; `web` on container port 8080 is the website.
+name: AI Ayurveda Consultation
+key: ai_ayurveda_consultation     # permanent identity: uploading this key again makes a new version. Never change it.
+description: AI Ayurveda consultation with Vaidya-approved wellness plans, Prakriti and Vikriti assessment and Panchakarma therapy-room booking.
+category: healthcare
+icon: ayurveda
+
+entrypoint:
+  type: http
+  port: 8080
+
+# Shared with other apps and AI agents (after upload: Sharing -> Agent access -> Expose to agents). WorkflowHub calls
+# as the person asking, who must have a clinic staff account; each endpoint keeps its usual role check (most are for
+# Vaidyas and admins). Keep in step with backend/app/shared_api.py, which refuses anything not listed here.
+api:
+  base_path: /api
+  endpoints:
+    - key: list_catalogue
+      method: GET
+      path: /catalogue
+      description: The clinic's therapies, diet, lifestyle and yoga guidance and formulations, with prices, sessions, doshas and suitable concerns.
+    - key: doctor_queue
+      method: GET
+      path: /doctor/queue
+      description: Wellness plans waiting for a Vaidya's approval and consultations handed to a Vaidya, emergencies first, then oldest first.
+    - key: search_records
+      method: GET
+      path: /doctor/records
+      description: Past consultations, newest first; filter by patient name or mobile digits and by outcome.
+      params:
+        - {name: q, type: text, required: false}
+        - {name: outcome, type: text, required: false}
+        - {name: limit, type: number, required: false}
+    - key: visit_summary
+      method: GET
+      path: /visits/{visit_id}/summary
+      description: A visit's Vaidya-approved summary (Prakriti and Vikriti, wellness plan, therapy appointments); only for approved plans.
+    - key: room_schedule
+      method: GET
+      path: /ot/schedule
+      description: One day's Panchakarma therapy-room schedule, plus bookings waiting to be confirmed or scheduled. day is YYYY-MM-DD.
+      params:
+        - {name: day, type: text, required: false}
+    - key: free_slots
+      method: GET
+      path: /ot/availability
+      description: Free therapy-room slots for a catalogue therapy (item_id from list_catalogue). day is YYYY-MM-DD.
+      params:
+        - {name: item_id, type: text, required: true}
+        - {name: day, type: text, required: false}
+        - {name: count, type: number, required: false}
+    - key: bookings_to_confirm
+      method: GET
+      path: /ot/tentative
+      description: Therapy bookings that patients chose in the chat and staff still have to confirm.
+    - key: get_booking
+      method: GET
+      path: /ot/bookings/{booking_id}
+      description: One therapy booking with its readiness checklist and its current version.
+    - key: confirm_booking
+      method: POST
+      path: /ot/bookings/{booking_id}/confirm
+      description: Confirm a tentative therapy booking and text the patient. Needs the booking's current version (get_booking).
+      params:
+        - {name: version, type: number, required: true}
+    - key: room_report
+      method: GET
+      path: /ot/reports
+      description: Therapy-room utilisation and turnover between two dates (from, to as YYYY-MM-DD; default last 30 days).
+      params:
+        - {name: from, type: text, required: false}
+        - {name: to, type: text, required: false}

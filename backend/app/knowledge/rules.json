@@ -1,0 +1,80 @@
+{
+  "version": "ayur-rules-placeholder-2026.12",
+  "note": "PLACEHOLDER clinic rules for consultation services, recommendations and escalation. Needs clinical sign-off by a qualified Ayurvedic practitioner before production.",
+  "programmes": {
+    "medical": {"label": "Vaidya Consultation", "follow_up_label": "Vaidya Follow Up", "doctor_led": true, "concerns": [],
+                "keywords": ["diabetes", "diabetic", "thyroid", "blood pressure", "hypertension", "asthma", "arthritis", "kidney",
+                             "liver", "cancer", "tumour", "tumor", "=heart", "cholesterol", "migraine", "epilepsy", "psoriasis",
+                             "eczema", "infertility", "piles", "haemorrhoid", "hemorrhoid", "fistula"]},
+    "womens_wellness": {"label": "Women's Wellness", "doctor_led": true, "concerns": ["womens_health"],
+                        "keywords": ["=period", "=periods", "menstrua", "pcos", "pcod", "menopause", "white discharge", "period cramps", "period pain"]},
+    "panchakarma": {"label": "Panchakarma Programme", "concerns": [],
+                    "keywords": ["panchakarma", "detox", "abhyanga", "shirodhara", "virechana", "basti", "nasya", "kerala treatment"]},
+    "digestive_health": {"label": "Digestive Wellness", "concerns": ["digestive"]},
+    "stress_sleep": {"label": "Stress & Sleep", "concerns": ["stress", "sleep", "fatigue"]},
+    "joint_mobility": {"label": "Joint & Mobility", "concerns": ["joint"]},
+    "skin_hair": {"label": "Skin & Hair Care", "concerns": ["skin_hair"]},
+    "weight_metabolic": {"label": "Weight & Metabolism", "concerns": ["weight"]},
+    "general_wellness": {"label": "General Wellness", "concerns": ["general"]}
+  },
+  "programme_note": "Each consultation is filed under one service. Doctor-led services (keywords) win over wellness concerns; a returning patient continuing the same service is a follow-up (session 2 onwards).",
+  "programme_priority": ["medical", "womens_wellness", "panchakarma", "digestive_health", "stress_sleep", "joint_mobility",
+                         "skin_hair", "weight_metabolic", "general_wellness"],
+  "default_programme": "general_wellness",
+  "follow_up_label": "Follow Up",
+  "legacy_programmes": {},
+  "concern_keywords": {
+    "digestive": ["acidity", "gas", "bloat", "constipat", "indigestion", "digestion", "stomach", "loose motion", "heartburn", "appetite", "reflux"],
+    "sleep": ["sleep", "insomnia", "waking up", "wake up at night"],
+    "stress": ["stress", "anxiety", "anxious", "worry", "tension", "irritab", "mood", "overwhelm", "nervous"],
+    "fatigue": ["tired", "fatigue", "low energy", "exhausted", "weakness", "lethargic"],
+    "joint": ["joint", "knee", "back pain", "stiff", "neck pain", "shoulder", "muscle pain", "sciatica"],
+    "skin_hair": ["skin", "acne", "pimple", "hair fall", "hair loss", "dandruff", "pigment", "dry scalp", "grey hair", "greying"],
+    "weight": ["weight", "obese", "overweight", "belly fat", "metabolism"],
+    "womens_health": ["=period", "=periods", "menstrua", "pcos", "pcod", "menopause", "period cramps", "period pain"],
+    "general": ["wellness", "healthy", "prakriti", "constitution", "dosha", "immunity", "detox", "balance", "check-up", "checkup", "lifestyle"]
+  },
+  "concern_labels": {
+    "digestive": "digestion", "sleep": "sleep", "stress": "stress and mood", "fatigue": "energy", "joint": "joints and muscles",
+    "skin_hair": "skin and hair", "weight": "weight", "womens_health": "women's health", "general": "general wellbeing"
+  },
+  "recommendation": {
+    "max_therapies": 2,
+    "max_lifestyle": 2,
+    "always_include": ["life-dinacharya"],
+    "diet_by_dosha": {"vata": "diet-vata", "pitta": "diet-pitta", "kapha": "diet-kapha"},
+    "yoga_by_dosha": {"vata": "yoga-vata", "pitta": "yoga-pitta", "kapha": "yoga-kapha"},
+    "programme_items": {"medical": ["doc-vaidya-consult"], "womens_wellness": ["doc-vaidya-consult"],
+                        "panchakarma": ["doc-panchakarma-assessment"]},
+    "chronic_condition_item": "doc-vaidya-consult"
+  },
+  "herb_drug_conflicts": {
+    "anticoagulant": ["warfarin", "blood thinner", "apixaban", "rivaroxaban", "dabigatran", "clopidogrel", "heparin", "ecosprin", "aspirin", "acitrom"],
+    "antidiabetic": ["metformin", "insulin", "glimepiride", "gliclazide", "sitagliptin", "vildagliptin", "dapagliflozin", "empagliflozin", "sugar tablet", "diabetes medicine"],
+    "antihypertensive": ["amlodipine", "telmisartan", "losartan", "olmesartan", "atenolol", "metoprolol", "ramipril", "bp tablet", "bp medicine", "blood pressure medicine"],
+    "thyroid_medicine": ["thyroxine", "levothyroxine", "eltroxin", "thyronorm", "carbimazole", "thyroid tablet"],
+    "immunosuppressant": ["tacrolimus", "cyclosporine", "ciclosporin", "methotrexate", "mycophenolate", "azathioprine", "prednisolone", "steroid"],
+    "sedative": ["alprazolam", "clonazepam", "lorazepam", "zolpidem", "sleeping pill", "sertraline", "escitalopram", "fluoxetine", "antidepressant"],
+    "lithium": ["lithium"]
+  },
+  "escalation_medication": ["anticoagulant", "antidiabetic", "antihypertensive", "thyroid_medicine", "immunosuppressant", "sedative", "lithium"],
+  "chronic_condition_tags": {
+    "diabetes": ["diabet", "sugar"],
+    "hypertension": ["blood pressure", "hypertension", "high bp", "=bp"],
+    "thyroid": ["thyroid"],
+    "heart": ["=heart", "cardiac", "angina", "stent", "bypass"],
+    "kidney": ["kidney", "renal", "dialysis"],
+    "liver": ["liver", "hepatitis", "cirrhosis"],
+    "asthma": ["asthma", "copd", "wheez"],
+    "epilepsy": ["epilep", "seizure", "=fits"]
+  },
+  "allergy_tags": {
+    "sesame_allergy": ["sesame", "=til"],
+    "nut_allergy": ["=nut", "=nuts", "peanut", "almond", "cashew", "walnut"],
+    "dairy_allergy": ["milk", "dairy", "lactose", "ghee"],
+    "gluten_allergy": ["gluten", "wheat"]
+  },
+  "human_request_phrases": ["talk to a doctor", "speak to a doctor", "real doctor", "human", "real person", "talk to someone",
+                            "speak to someone", "doctor please", "connect me to a doctor", "i want a doctor", "talk to a vaidya",
+                            "speak to a vaidya", "i want a vaidya", "vaidya please"]
+}

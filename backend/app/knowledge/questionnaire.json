@@ -1,0 +1,169 @@
+{
+  "version": "ayur-intake-placeholder-2026.12",
+  "note": "PLACEHOLDER intake for the Ayurveda consultation. Needs review and sign-off by a qualified BAMS/MD (Ayu) practitioner before use with patients. Keep the ids, sections, roles, scoring keys (vata, pitta, kapha), agni values and flags; the code relies on them.",
+  "sections": {
+    "history": {"label": "Health history", "intro": "First, a few questions about your health so we keep your plan safe."},
+    "prakriti": {"label": "Prakriti (your nature)", "intro": "Now some questions about how you have been for most of your life, not just recently. This shows your Prakriti, your natural constitution."},
+    "vikriti": {"label": "Vikriti (how you are now)", "intro": "Finally, how you have been over the last few weeks. This shows your Vikriti, your current state of balance."}
+  },
+  "questions": [
+    {"id": "h01", "section": "history", "text": "Are you pregnant, trying to conceive or breast-feeding?", "type": "choice", "stable": false,
+     "applies_if": {"gender_in": ["female"]},
+     "options": [
+       {"value": "no", "label": "No"},
+       {"value": "pregnant", "label": "Pregnant", "flag": "pregnancy"},
+       {"value": "trying", "label": "Trying to conceive", "flag": "pregnancy"},
+       {"value": "breastfeeding", "label": "Breast-feeding", "flag": "breastfeeding"}
+     ]},
+    {"id": "h02", "section": "history", "role": "medications", "type": "text", "stable": false,
+     "text": "Do you take any medicines, supplements or herbal remedies regularly? Please name them, or say none.",
+     "hint": "For example metformin, thyroxine, a blood thinner, or none"},
+    {"id": "h03", "section": "history", "role": "allergies", "type": "text", "stable": true,
+     "text": "Do you have any allergies, for example to foods, nuts, sesame, milk, oils or medicines? Or say none.",
+     "hint": "For example sesame, peanuts, or none"},
+    {"id": "h04", "section": "history", "role": "conditions", "type": "text", "stable": false,
+     "text": "Do you have any long-term health conditions, such as diabetes, high blood pressure, thyroid, heart, kidney or liver problems, asthma or epilepsy? Or say none.",
+     "hint": "For example diabetes, thyroid, or none"},
+    {"id": "h05", "section": "history", "text": "Have you had surgery or a hospital stay in the last three months?", "type": "choice", "stable": false,
+     "options": [
+       {"value": "no", "label": "No"},
+       {"value": "yes", "label": "Yes", "flag": "recent_surgery"}
+     ]},
+
+    {"id": "p01", "section": "prakriti", "text": "Which best describes your body frame for most of your life?", "type": "choice", "stable": true,
+     "options": [
+       {"value": "light", "label": "Thin and light, hard to gain weight", "vata": 1},
+       {"value": "medium", "label": "Medium and muscular", "pitta": 1},
+       {"value": "broad", "label": "Broad and solid, gain weight easily", "kapha": 1}
+     ]},
+    {"id": "p02", "section": "prakriti", "text": "How is your skin usually?", "type": "choice", "stable": true,
+     "options": [
+       {"value": "dry", "label": "Dry, rough or cool", "vata": 1},
+       {"value": "warm", "label": "Warm, sensitive, prone to redness", "pitta": 1},
+       {"value": "smooth", "label": "Thick, smooth and soft", "kapha": 1}
+     ]},
+    {"id": "p03", "section": "prakriti", "text": "How is your hair naturally?", "type": "choice", "stable": true,
+     "options": [
+       {"value": "dry", "label": "Dry, frizzy or brittle", "vata": 1},
+       {"value": "fine", "label": "Fine and soft, early greying or thinning", "pitta": 1},
+       {"value": "thick", "label": "Thick, oily and lustrous", "kapha": 1}
+     ]},
+    {"id": "p04", "section": "prakriti", "text": "What is your appetite usually like?", "type": "choice", "stable": true,
+     "options": [
+       {"value": "irregular", "label": "Irregular, I sometimes forget to eat", "vata": 1},
+       {"value": "strong", "label": "Strong, I get irritable if I miss a meal", "pitta": 1},
+       {"value": "steady", "label": "Steady but mild, I can skip meals easily", "kapha": 1}
+     ]},
+    {"id": "p05", "section": "prakriti", "text": "How does your digestion usually behave?", "type": "choice", "stable": true,
+     "options": [
+       {"value": "gassy", "label": "Gas or bloating, tendency to constipation", "vata": 1},
+       {"value": "quick", "label": "Quick, with acidity or loose stools at times", "pitta": 1},
+       {"value": "slow", "label": "Slow, heavy after meals", "kapha": 1}
+     ]},
+    {"id": "p06", "section": "prakriti", "text": "How do you usually sleep?", "type": "choice", "stable": true,
+     "options": [
+       {"value": "light", "label": "Lightly, I wake easily", "vata": 1},
+       {"value": "moderate", "label": "Moderately and soundly", "pitta": 1},
+       {"value": "deep", "label": "Deeply and long, hard to wake", "kapha": 1}
+     ]},
+    {"id": "p07", "section": "prakriti", "text": "Which weather do you find hardest?", "type": "choice", "stable": true,
+     "options": [
+       {"value": "cold_dry", "label": "Cold, dry and windy", "vata": 1},
+       {"value": "hot", "label": "Hot and sunny", "pitta": 1},
+       {"value": "cold_damp", "label": "Cold and damp", "kapha": 1}
+     ]},
+    {"id": "p08", "section": "prakriti", "text": "How is your energy and pace of activity?", "type": "choice", "stable": true,
+     "options": [
+       {"value": "bursts", "label": "Quick bursts, I tire easily", "vata": 1},
+       {"value": "intense", "label": "Focused and intense", "pitta": 1},
+       {"value": "steady", "label": "Slow to start, good stamina", "kapha": 1}
+     ]},
+    {"id": "p09", "section": "prakriti", "text": "Under stress, how do you tend to react?", "type": "choice", "stable": true,
+     "options": [
+       {"value": "anxious", "label": "Anxious or worried", "vata": 1},
+       {"value": "irritable", "label": "Irritable or impatient", "pitta": 1},
+       {"value": "withdrawn", "label": "Calm, quiet or withdrawn", "kapha": 1}
+     ]},
+    {"id": "p10", "section": "prakriti", "text": "How is your memory?", "type": "choice", "stable": true,
+     "options": [
+       {"value": "quick", "label": "Learn quickly, forget quickly", "vata": 1},
+       {"value": "sharp", "label": "Sharp and clear", "pitta": 1},
+       {"value": "slow_long", "label": "Slow to learn, but rarely forget", "kapha": 1}
+     ]},
+    {"id": "p11", "section": "prakriti", "text": "How would you describe the way you speak?", "type": "choice", "stable": true,
+     "options": [
+       {"value": "fast", "label": "Fast and talkative", "vata": 1},
+       {"value": "precise", "label": "Precise and to the point", "pitta": 1},
+       {"value": "slow", "label": "Slow and calm", "kapha": 1}
+     ]},
+    {"id": "p12", "section": "prakriti", "text": "How warm is your body and how much do you sweat?", "type": "choice", "stable": true,
+     "options": [
+       {"value": "cold", "label": "Little sweat, cold hands and feet", "vata": 1},
+       {"value": "warm", "label": "I sweat easily and feel warm", "pitta": 1},
+       {"value": "cool", "label": "Moderate sweat, steady and cool", "kapha": 1}
+     ]},
+
+    {"id": "v01", "section": "vikriti", "text": "How has your digestion been over the last few weeks?", "type": "choice", "stable": false,
+     "options": [
+       {"value": "comfortable", "label": "Comfortable and regular", "agni": "sama"},
+       {"value": "gassy", "label": "Gas, bloating or irregular appetite", "vata": 1, "agni": "vishama", "concern": "digestive"},
+       {"value": "acidic", "label": "Acidity, burning or loose stools", "pitta": 1, "agni": "tikshna", "concern": "digestive"},
+       {"value": "sluggish", "label": "Heavy, sluggish, low appetite", "kapha": 1, "agni": "manda", "concern": "digestive"}
+     ]},
+    {"id": "v02", "section": "vikriti", "text": "How are your bowel movements these days?", "type": "choice", "stable": false,
+     "options": [
+       {"value": "regular", "label": "Regular, once or twice a day"},
+       {"value": "constipated", "label": "Constipated, hard or dry", "vata": 1},
+       {"value": "loose", "label": "Loose or more frequent", "pitta": 1},
+       {"value": "sticky", "label": "Slow, heavy or sticky", "kapha": 1}
+     ]},
+    {"id": "v03", "section": "vikriti", "text": "How have you been sleeping recently?", "type": "choice", "stable": false,
+     "options": [
+       {"value": "well", "label": "Sleeping well"},
+       {"value": "restless", "label": "Hard to fall or stay asleep", "vata": 1, "concern": "sleep"},
+       {"value": "hot_waking", "label": "Waking hot, or with vivid dreams", "pitta": 1, "concern": "sleep"},
+       {"value": "oversleeping", "label": "Sleeping too much, groggy on waking", "kapha": 1, "concern": "sleep"}
+     ]},
+    {"id": "v04", "section": "vikriti", "text": "How has your mood been lately?", "type": "choice", "stable": false,
+     "options": [
+       {"value": "calm", "label": "Calm and settled"},
+       {"value": "anxious", "label": "Anxious or restless", "vata": 1, "concern": "stress"},
+       {"value": "irritable", "label": "Irritable or frustrated", "pitta": 1, "concern": "stress"},
+       {"value": "low", "label": "Low or unmotivated", "kapha": 1, "concern": "stress"}
+     ]},
+    {"id": "v05", "section": "vikriti", "text": "How is your energy through the day?", "type": "choice", "stable": false,
+     "options": [
+       {"value": "good", "label": "Good and steady"},
+       {"value": "wired", "label": "Tired but wired", "vata": 1, "concern": "fatigue"},
+       {"value": "burnt_out", "label": "Burnt out or overheated", "pitta": 1, "concern": "fatigue"},
+       {"value": "heavy", "label": "Heavy and lethargic", "kapha": 1, "concern": "fatigue"}
+     ]},
+    {"id": "v06", "section": "vikriti", "text": "Any trouble with your joints or muscles lately?", "type": "choice", "stable": false,
+     "options": [
+       {"value": "none", "label": "No trouble"},
+       {"value": "stiff", "label": "Stiffness, cracking or dryness", "vata": 1, "concern": "joint"},
+       {"value": "inflamed", "label": "Warm, inflamed or tender", "pitta": 1, "concern": "joint"},
+       {"value": "swollen", "label": "Swelling or heaviness", "kapha": 1, "concern": "joint"}
+     ]},
+    {"id": "v07", "section": "vikriti", "text": "Have you noticed changes in your skin or hair recently?", "type": "choice", "stable": false,
+     "options": [
+       {"value": "none", "label": "No changes"},
+       {"value": "dry", "label": "Dry, flaky skin or brittle hair", "vata": 1, "concern": "skin_hair"},
+       {"value": "red", "label": "Rashes, acne, redness or hair fall", "pitta": 1, "concern": "skin_hair"},
+       {"value": "oily", "label": "Oily, congested or dull", "kapha": 1, "concern": "skin_hair"}
+     ]},
+    {"id": "v08", "section": "vikriti", "text": "Has your weight changed in the last few months?", "type": "choice", "stable": false,
+     "options": [
+       {"value": "stable", "label": "Stable"},
+       {"value": "losing", "label": "Losing weight without trying", "vata": 1, "flag": "unexplained_weight_loss"},
+       {"value": "gaining", "label": "Gaining weight", "kapha": 1, "concern": "weight"}
+     ]},
+    {"id": "v09", "section": "vikriti", "role": "duration", "text": "How long have you had your main concern?", "type": "choice", "stable": false,
+     "options": [
+       {"value": "under_2w", "label": "Less than two weeks"},
+       {"value": "under_3m", "label": "Two weeks to three months"},
+       {"value": "under_1y", "label": "Three months to a year"},
+       {"value": "over_1y", "label": "More than a year"}
+     ]}
+  ]
+}
