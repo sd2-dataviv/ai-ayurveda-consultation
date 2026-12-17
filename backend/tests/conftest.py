@@ -6,6 +6,7 @@ os.environ.setdefault("DATABASE_URL", "postgresql+asyncpg://ayurveda:ayurveda@12
 os.environ["ENVIRONMENT"] = "test"
 os.environ["LLM_PROVIDER"] = "scripted"
 os.environ["OTP_MODE"] = "mock"
+os.environ["AVATAR_WS_URL"] = ""  # a developer's backend/.env must not switch the avatar on in tests
 os.environ["JWT_SECRET"] = "test-secret-0123456789abcdef-0123456789"
 
 import pytest  # noqa: E402

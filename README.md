@@ -76,7 +76,7 @@ Bookings also check the Vaidya (working hours, leave, not in two rooms at once) 
 
 ## The talking avatar
 
-On the clinic kiosk, the clinic's AI Avatar service (Meera, `wss://avatar.instaviv.in`) says the assistant's replies with a face and voice. It runs in the service's Direct mode, so it says exactly what the assistant wrote; the app's own assistant still decides every word. Set `AVATAR_WS_URL` and a platform service account (`PLATFORM_SERVICE_EMAIL` / `PLATFORM_SERVICE_PASSWORD`). The browser reaches the avatar only through the API's relay (`/api/avatar/ws`), so the platform token stays on the server. Without it, or when the avatar can't be reached, a voice orb speaks instead. Patients at home get the voice orb with the browser's voice. See [docs/09-avatar.md](docs/09-avatar.md).
+On the clinic kiosk, the clinic's AI Avatar service (Meera, `wss://avatar.instavivai.com`) says the assistant's replies with a face and voice. It runs in the service's Direct mode, so it says exactly what the assistant wrote; the app's own assistant still decides every word. Set `AVATAR_WS_URL` and a platform service account (`PLATFORM_SERVICE_EMAIL` / `PLATFORM_SERVICE_PASSWORD`). The browser reaches the avatar only through the API's relay (`/api/avatar/ws`), so the platform token stays on the server. Without it, or when the avatar can't be reached, a voice orb speaks instead. Patients at home get the voice orb with the browser's voice. See [docs/09-avatar.md](docs/09-avatar.md).
 
 ## Signing in from WorkflowHub
 
@@ -88,7 +88,7 @@ Without a service account, the platform session of the last staff member who sig
 
 ## Run with Docker, or upload to WorkflowHub
 
-The folder is ready to zip and upload as an **application**, following WorkflowHub's "Building an Application" guide:
+`python scripts/make_zip.py` builds `dist/ai-ayurveda-consultation.zip` (with the root `.env`), ready to upload as an **application**. The folder follows WorkflowHub's "Building an Application" guide:
 - `node.yaml` gives the permanent `key`, a one-line `description`, and the website's container port, 8080.
 - `docker-compose.yml` runs the website (`web`: nginx with the React app, forwarding `/api/...`), the `api` and the `db`. Only the container port is listed, so the platform picks the host port.
 - Data lives in a named volume, and the database has a health check.
@@ -105,7 +105,8 @@ Settings and secrets come from `.env`, which the `api` reads through `env_file`.
 
 | Value | What it does | In `.env.example` |
 |---|---|---|
-| `LLM_API_KEY` | Groq key; turns on the AI model | empty = scripted assistant |
+| `LLM_PROVIDER`, `LLM_MODEL` | the AI model: `instaviv` (INSTAVIV LLM API), `groq`, `openai`, `ollama` or `scripted` | `instaviv`, `gpt-oss:20b` |
+| `LLM_API_KEY` | the provider's key; turns on the AI model | empty = scripted assistant |
 | `JWT_SECRET` | signs staff and patient sign-ins (32+ characters) | a placeholder: change it |
 | `POSTGRES_PASSWORD` | database password (the database is never exposed) | a demo value |
 | `OTP_MODE` | `mock` accepts the fixed code 123456 (refused in production) | `mock` |
@@ -121,7 +122,7 @@ Settings and secrets come from `.env`, which the `api` reads through `env_file`.
 
 The four policy values need clinical or legal sign-off ([01 §6](docs/01-requirements.md#6-safety-and-compliance)). WorkflowHub injects its own `WFH_*` values (such as `WFH_AUTH_SERVICE_URL`); the compose file leaves them alone.
 
-The microphone needs HTTPS (browsers block it on plain http other than localhost). Build the zip without local files: no `backend/.env`, `.venv*`, `node_modules`, `dist`, `var` or `e2e`. The root `.env` is included only when you want the platform to use it.
+The microphone needs HTTPS (browsers block it on plain http other than localhost). The zip leaves out local files (`backend/.env`, `.venv*`, `node_modules`, `dist`, `var`, `e2e`) but includes the root `.env`, so treat it as a secret.
 
 **Security:** this repo was created from the AI Skincare Assistant. Rotate every secret that was in that project's `.env` files (LLM key, JWT secret, platform service-account password and any others) and don't copy them here. See [docs/06](docs/06-deployment-security.md#security-notes).
 

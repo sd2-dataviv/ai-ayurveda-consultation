@@ -1,6 +1,6 @@
 # 09 · The talking avatar
 
-On the clinic kiosk, the clinic's AI Avatar service (`wss://avatar.instaviv.in`) gives the consultation a face and a voice. The app's own assistant still decides every word. The avatar runs in the service's **Direct** mode, where it says the text it is sent, word for word. The service's own AI (its LLM, MCP and course modes) is never used.
+On the clinic kiosk, the clinic's AI Avatar service (`wss://avatar.instavivai.com`) gives the consultation a face and a voice. The app's own assistant still decides every word. The avatar runs in the service's **Direct** mode, where it says the text it is sent, word for word. The service's own AI (its LLM, MCP and course modes) is never used.
 
 The avatar is for the kiosk only (operator or admin sign-in). A patient consulting from home at `/my` sees the voice orb instead, speaking with the browser's own voice.
 
@@ -60,7 +60,7 @@ Lines queued when the avatar gives up are spoken in voice-only mode, so nothing 
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `AVATAR_WS_URL` | (empty: off) | The avatar service, e.g. `wss://avatar.instaviv.in` |
+| `AVATAR_WS_URL` | (empty: off) | The avatar service, e.g. `wss://avatar.instavivai.com` |
 | `AVATAR_ID` | `14` | The service's catalogue: 14 Meera, 10 Raghav, 18 Vedant Sir |
 | `AVATAR_LANGUAGE` | `en` | Voice language (the consultation runs in English) |
 | `AVATAR_MAX_SPEECH_CHARS` | `1200` | Longer replies are cut at a sentence end |

@@ -376,3 +376,20 @@ async def test_llm_free_text_in_booking(client, operator, doctor, monkeypatch):
     await s.say(asked[0]["label"])  # a tap: no model call
     assert len(fake.calls) == n
     assert s.ui["stage"] == "done"
+
+
+async def test_llm_date_mistake_is_overruled_by_the_patients_words(client, operator, doctor, monkeypatch):
+    """A model asked for "next wednesday" once picked a Sunday. Code reads the day from the patient's words."""
+    s = await _to_booking(client, operator, doctor, [{"catalogue_id": "thr-abhyanga", "sessions": 5}])
+    text = "do you have anything next wednesday afternoon?"
+    want, part = parse_day(text, ot.now_utc().astimezone(IST).date())
+    assert want is not None and want.weekday() == 2 and part == "afternoon"
+    wrong = want + timedelta(days=4)  # the Sunday after
+    fake = FakeProvider([decide("date", "", f"{wrong.isoformat()} afternoon")])
+    monkeypatch.setattr(agents, "get_provider", lambda: fake)
+    await s.say(text)
+    asked = s.ui["booking"]["slots"]
+    days = {datetime.fromisoformat(x["starts_at"]).astimezone(IST).date() for x in asked}
+    assert wrong not in days
+    assert days == {want} or "don't have a free room on" in s.transcript[-2]["content"] and want.strftime("%a") in \
+        s.transcript[-2]["content"]

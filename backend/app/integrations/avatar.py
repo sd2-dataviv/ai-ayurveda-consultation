@@ -1,4 +1,4 @@
-"""The talking avatar: the clinic's AI Avatar service (wss://avatar.instaviv.in) gives the consultation a face and voice.
+"""The talking avatar: the clinic's AI Avatar service (wss://avatar.instavivai.com) gives the consultation a face and voice.
 
 The app's own assistant still decides what is said. The avatar session runs in the service's **Direct** mode, where
 the avatar says the text it is sent, word for word; the service's own AI (LLM, MCP, course modes) is never used.

@@ -448,3 +448,75 @@ def test_drop_unearned_claims():
     assert agents.drop_unearned_claims("You're Vata-Pitta, and your plan is approved.", after) == (
         "You're Vata-Pitta, and your plan is approved.")
     assert agents.drop_unearned_claims(None, before) is None
+
+
+async def test_a_timed_out_model_call_is_not_retried(monkeypatch):
+    """A slow local model timed out three times in a row (3 x 90 s) before code answered. One timeout is enough;
+    connection errors are still retried."""
+    import httpx
+    import pytest
+
+    from app.ai.providers import ChatProvider
+
+    calls = []
+
+    async def timing_out(self, url, **kw):
+        calls.append(url)
+        raise httpx.ReadTimeout("slow")
+
+    async def no_sleep(_):
+        return None
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", timing_out)
+    monkeypatch.setattr("app.ai.providers.asyncio.sleep", no_sleep)
+    p = ChatProvider("ollama", "http://llm.test/v1", "k", "gpt-oss:20b", timeout=1)
+    with pytest.raises(LLMError):
+        await p.chat([{"role": "user", "content": "hi"}])
+    assert len(calls) == 1
+
+    async def refused(self, url, **kw):
+        calls.append(url)
+        raise httpx.ConnectError("refused")
+
+    calls.clear()
+    monkeypatch.setattr(httpx.AsyncClient, "post", refused)
+    with pytest.raises(LLMError):
+        await p.chat([{"role": "user", "content": "hi"}])
+    assert len(calls) == 3
+
+
+async def test_instaviv_requests_and_refusals(monkeypatch):
+    """The INSTAVIV LLM API takes max_tokens (its default cuts answers at 512), may answer 422 for a setting it
+    doesn't know, and reports errors as {"title", "detail"}. A bad key isn't retried."""
+    import httpx
+    import pytest
+
+    from app.ai.providers import ChatProvider
+    from app.config import Settings
+
+    s = Settings(_env_file=None, llm_provider="instaviv", llm_api_key="k", llm_base_url=None, llm_model=None)
+    assert s.resolved_llm == ("instaviv", "https://llm.instavivai.com/v1", "k", "gpt-oss:20b")
+
+    bodies = []
+
+    async def strict(self, url, json, headers):
+        bodies.append(dict(json))
+        if "reasoning_effort" in json:
+            return httpx.Response(422, json={"title": "Unprocessable", "detail": "unknown field"})
+        return httpx.Response(200, json={"choices": [{"message": {"role": "assistant", "content": "ok"}}]})
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", strict)
+    p = ChatProvider(*s.resolved_llm, timeout=1)
+    assert (await p.chat([{"role": "user", "content": "hi"}]))["content"] == "ok"
+    assert len(bodies) == 2
+    assert bodies[1]["max_tokens"] == 2048 and "max_completion_tokens" not in bodies[1]
+
+    async def bad_key(self, url, json, headers):
+        bodies.append(dict(json))
+        return httpx.Response(401, json={"title": "Unauthorized", "detail": "An API key is required."})
+
+    bodies.clear()
+    monkeypatch.setattr(httpx.AsyncClient, "post", bad_key)
+    with pytest.raises(LLMError, match="401: Unauthorized"):
+        await p.chat([{"role": "user", "content": "hi"}])
+    assert len(bodies) == 1

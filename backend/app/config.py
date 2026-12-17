@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173"
 
     # LLM ("brain")
-    llm_provider: str = "groq"  # groq | openai | ollama | scripted
+    llm_provider: str = "groq"  # groq | openai | instaviv | ollama | scripted
     llm_base_url: str | None = None
     llm_api_key: str | None = None
     llm_model: str | None = None
@@ -40,7 +40,7 @@ class Settings(BaseSettings):
     # The talking avatar (app/integrations/avatar.py; docs/09-avatar.md). The AI Avatar service says the assistant's
     # replies in its Direct mode; the browser reaches it only through /api/avatar/ws. It signs in with the platform
     # session above (the service account). Empty URL = no avatar: the browser's own voice speaks.
-    avatar_ws_url: str | None = None  # e.g. wss://avatar.instaviv.in
+    avatar_ws_url: str | None = None  # e.g. wss://avatar.instavivai.com
     avatar_id: int = 14  # the service's avatar catalogue: 14 Meera, 10 Raghav, 18 Vedant Sir
     avatar_language: str = "en"
     avatar_max_speech_chars: int = 1200  # longer replies are cut at a sentence end
@@ -67,7 +67,7 @@ class Settings(BaseSettings):
     integration_max_retries: int = 3
 
     # WorkflowHub platform SSO (docs/08-platform-sso.md). WorkflowHub injects WFH_AUTH_SERVICE_URL into the container.
-    wfh_auth_service_url: str = "http://192.168.0.84:5001/api"
+    wfh_auth_service_url: str = "http://localhost:5001/api"
     wfh_auth_mode: str = "platform"  # platform | none (SSO off)
     # Role for a platform user with no clinic staff account: "operator" (default) creates a clinic-device account on
     # first sign-in, so any WorkflowHub user can run consultations. Empty = refuse them. Doctors and admins are never
@@ -97,6 +97,7 @@ class Settings(BaseSettings):
         defaults = {
             "groq": ("https://api.groq.com/openai/v1", "openai/gpt-oss-120b"),
             "openai": ("https://api.openai.com/v1", "gpt-4o-mini"),
+            "instaviv": ("https://llm.instavivai.com/v1", "gpt-oss:20b"),
             "ollama": ("http://localhost:11434/v1", "qwen2.5:7b-instruct"),
         }
         if p == "scripted":

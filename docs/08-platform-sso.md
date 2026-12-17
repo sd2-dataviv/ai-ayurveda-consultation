@@ -81,7 +81,7 @@ After uploading:
 From a script, use the app's address plus the caller's platform token:
 
 ```bash
-curl https://<app>.instaviv.in/api/ot/tentative -H "X-Auth-Token: <platform token>"
+curl https://<app>.instavivai.com/api/ot/tentative -H "X-Auth-Token: <platform token>"
 ```
 
 `GET /api/auth/platform-config` tells the web app whether SSO is on. `WFH_AUTH_MODE=none` turns it off; the endpoint then answers 404.
@@ -118,7 +118,7 @@ The AI Avatar service signs callers in with a WorkflowHub platform access token.
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `WFH_AUTH_SERVICE_URL` | `http://192.168.0.84:5001/api` | The platform's auth service (WorkflowHub injects it) |
+| `WFH_AUTH_SERVICE_URL` | `http://localhost:5001/api` | The platform's auth service (WorkflowHub injects it) |
 | `WFH_AUTH_MODE` | `platform` | `none` turns SSO off |
 | `WFH_DEFAULT_ROLE` | `operator` | Role for platform users with no clinic account. Empty: refuse them |
 | `WFH_APP_API_SECRET`, `WFH_APP_API_AUDIENCE` | (injected) | Check `X-Wfh-User` on shared API calls; unset = sharing off |
@@ -128,9 +128,9 @@ The AI Avatar service signs callers in with a WorkflowHub platform access token.
 
 ## Deploying on WorkflowHub
 
-1. Upload the zip, which excludes `node_modules`, `.git`, `__pycache__`, `dist`, `.venv*`, `var`, `e2e` and every `.env` except the root one when you want the platform to use it.
-2. Ask the WorkflowHub operator to add the app to `SSO_EDGE_ENABLED_FEATURE_IDS` **as a slug glob** (for example `ai-ayurveda-consultation-*`, matching the app's slug on WorkflowHub), not a feature id: every re-upload gets a new id.
-3. The operator restarts `celery_worker`, then `app`, then reloads nginx.
+1. Fill in the root `.env`, run `python scripts/make_zip.py` and upload `dist/ai-ayurveda-consultation.zip`.
+2. On server 11 (`instavivai.com`) `SSO_EDGE_ENABLED_FEATURE_IDS` is `*`, so the gate switches on by itself once `/api/auth/platform-config` answers `{"sso_enabled": true}`. On a server that lists apps, ask the operator to add a slug glob (for example `ai-ayurveda-consultation-*`), not a feature id: every re-upload gets a new id.
+3. The gate covers every page, including `/my`: patients need a WorkflowHub account to get past it.
 
 Check that a bad token is refused:
 

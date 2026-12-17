@@ -1,4 +1,5 @@
-"""OpenAI-compatible chat client with tool calling. Works with Groq, OpenAI, Ollama (/v1) and vLLM."""
+"""OpenAI-compatible chat client with tool calling. Works with Groq, OpenAI, the INSTAVIV LLM API, Ollama (/v1) and
+vLLM."""
 import asyncio
 import logging
 
@@ -13,6 +14,10 @@ class LLMError(Exception):
     pass
 
 
+class LLMRefused(LLMError):
+    """The provider won't serve this key or model: retrying can't help."""
+
+
 class ChatProvider:
     def __init__(self, name: str, base_url: str, api_key: str, model: str, timeout: float):
         self.name = name
@@ -23,8 +28,13 @@ class ChatProvider:
 
     async def chat(self, messages: list[dict], tools: list[dict] | None = None, temperature: float = 0.3) -> dict:
         s = get_settings()
-        body: dict = {"model": self.model, "messages": messages, "temperature": temperature,
-                      "max_completion_tokens": s.llm_max_completion_tokens}
+        body: dict = {"model": self.model, "messages": messages, "temperature": temperature}
+        if self.name == "instaviv":
+            # Its guide documents max_tokens (default 512, at most 2048). Hidden reasoning counts towards it, so the
+            # default could cut off the answer.
+            body["max_tokens"] = min(s.llm_max_completion_tokens, 2048)
+        else:
+            body["max_completion_tokens"] = s.llm_max_completion_tokens
         if s.llm_reasoning_effort and "gpt-oss" in self.model:
             body["reasoning_effort"] = s.llm_reasoning_effort
         if tools:
@@ -52,19 +62,35 @@ class ChatProvider:
                     log.warning("LLM provider failing: HTTP %s", r.status_code)
                     raise LLMError(f"{self.name} HTTP {r.status_code}")
                 if r.status_code >= 400:
+                    if r.status_code == 422 and body.pop("reasoning_effort", None):
+                        # INSTAVIV answers 422 for a setting it doesn't take; reasoning_effort is the only optional one.
+                        log.warning("LLM refused the request (HTTP 422); trying again without reasoning_effort")
+                        continue
                     try:
-                        err = r.json().get("error", {})
+                        data = r.json()
                     except ValueError:
-                        err = {}
+                        data = {}
+                    err = data.get("error") if isinstance(data, dict) else None
+                    if not isinstance(err, dict):  # INSTAVIV: {"title": "Unauthorized", "detail": "..."}
+                        err = {"code": data.get("title"), "message": data.get("detail")} if isinstance(data, dict) else {}
                     # Log the provider's error code only; messages can echo conversation content.
                     log.warning("LLM rejected request: HTTP %s %s", r.status_code, err.get("code") or err.get("type"))
-                    raise LLMError(f"{self.name} HTTP {r.status_code}: {err.get('code')}: {str(err.get('message'))[:300]}")
+                    message = f"{self.name} HTTP {r.status_code}: {err.get('code')}: {str(err.get('message'))[:300]}"
+                    if r.status_code in (401, 402, 403, 404):  # key, credits, model name: the same on every retry
+                        raise LLMRefused(message)
+                    raise LLMError(message)
                 msg = r.json()["choices"][0]["message"]
                 return {k: v for k, v in msg.items() if k in ("role", "content", "tool_calls")}
+            except LLMRefused:
+                raise
             except (httpx.HTTPError, LLMError, KeyError) as e:
                 last = e
                 log.warning("LLM call failed (attempt %d): %s %s", attempt + 1, type(e).__name__,
                             "" if isinstance(e, LLMError) else str(e)[:120])
+                if isinstance(e, httpx.TimeoutException):
+                    # A model that didn't answer within the timeout won't answer faster on a retry; the patient has
+                    # already waited, so give up now and let code's wording answer this turn.
+                    break
                 await asyncio.sleep(0.5 * (attempt + 1))
         raise LLMError(str(last))
 

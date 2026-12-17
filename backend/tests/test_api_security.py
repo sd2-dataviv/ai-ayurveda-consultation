@@ -1,8 +1,19 @@
 """Auth on every endpoint, no-store headers, admin user management, REST action endpoints."""
+import httpx
 import pytest
 
+from app.integrations import platform_auth
 
-async def test_login_and_me(client, operator):
+
+@pytest.fixture
+def platform_refuses():
+    """The platform's auth service, refusing everyone: tests never reach a real one."""
+    platform_auth.set_transport(httpx.MockTransport(lambda req: httpx.Response(401, json={"detail": "refused"})))
+    yield
+    platform_auth.set_transport(None)
+
+
+async def test_login_and_me(client, operator, platform_refuses):
     r = await client.get("/api/auth/me", headers=operator)
     assert r.json()["role"] == "operator"
     bad = await client.post("/api/auth/login", json={"email": "operator@clinic.local", "password": "wrong"})

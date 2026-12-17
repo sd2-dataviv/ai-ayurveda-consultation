@@ -53,7 +53,7 @@ Safety and compliance (clinical content, red flags, consent, data sent to the LL
 
 - **Health:** `GET /api/health` reports the LLM in use, the dosha engine (`rules-v1`), whether online consultations are on, the privacy notice version, whether SSO is on, and the avatar and its platform-token source (never the token).
 - **Audit:** the `ai_actions` table is the audit trail. The Vaidya console shows it per visit.
-- **Switching the LLM:** set `LLM_PROVIDER` to `groq`, `openai` or `ollama` (plus `LLM_API_KEY`, `LLM_MODEL` and `LLM_BASE_URL`), or `scripted` to send nothing to a model. If the provider fails, the scripted agent answers that turn, so the consultation never stalls.
+- **Switching the LLM:** set `LLM_PROVIDER` to `groq`, `openai`, `instaviv` or `ollama` (plus `LLM_API_KEY`, `LLM_MODEL` and `LLM_BASE_URL`), or `scripted` to send nothing to a model. If the provider fails, the scripted agent answers that turn, so the consultation never stalls.
 - **Clinical policy settings:** `DOSHA_MIN_CONFIDENCE`, `CLIENT_SEES_DRAFT_PLAN`, `ONLINE_CONSULTATIONS_ENABLED` and `PRIVACY_NOTICE_VERSION` (bump it whenever the notice text changes). All need sign-off (01 §6).
 - **Knowledge files:** edit `backend/app/knowledge/*.json`, then re-run the seed (`python -m app.seed`) to update the catalogue. The questionnaire and rules are read from the files at start-up, so restart the API.
 - **The talking avatar:** see [09-avatar.md](09-avatar.md). **WorkflowHub sign-in and sharing:** see [08-platform-sso.md](08-platform-sso.md).

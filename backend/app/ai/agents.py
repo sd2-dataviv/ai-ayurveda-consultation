@@ -788,16 +788,19 @@ class LLMAgent:
                 from app.services.ot import clinic_tz, now_utc
 
                 today = now_utc().astimezone(clinic_tz()).date()
-                m = re.search(r"\d{4}-\d{2}-\d{2}", value)
-                d = None
-                if m:
-                    try:
-                        d = date.fromisoformat(m.group(0))
-                    except ValueError:
+                # The patient's own words decide the day when code can read them ("next wednesday"): models get
+                # weekday arithmetic wrong. The model's date is only a fallback for phrasings the parser can't read.
+                d, said_part = parse_day(text, today)
+                if d is None:
+                    m = re.search(r"\d{4}-\d{2}-\d{2}", value)
+                    if m:
+                        try:
+                            d = date.fromisoformat(m.group(0))
+                        except ValueError:
+                            d = None
+                    if d is not None and d < today:
                         d = None
-                if d is None or d < today:
-                    d = parse_day(text, today)[0]
-                part = next((p for p in ("morning", "afternoon", "evening") if p in value.lower()), None) or parse_day(text, today)[1]
+                part = said_part or next((p for p in ("morning", "afternoon", "evening") if p in value.lower()), None)
                 if d or part:
                     return await fb.offer(ctx, {k: v for k, v in {"day": d.isoformat() if d else None, "part": part}.items() if v})
 

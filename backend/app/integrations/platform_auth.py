@@ -1,6 +1,6 @@
 """WorkflowHub platform auth: verify a platform token (SSO), and keep a valid platform token for the talking avatar.
 
-The auth service (WFH_AUTH_SERVICE_URL, injected by WorkflowHub; default http://192.168.0.84:5001/api) offers:
+The auth service (WFH_AUTH_SERVICE_URL, injected by WorkflowHub; default http://localhost:5001/api) offers:
   GET  /tokens/details   X-Auth-Token: <token>   -> who the token belongs to (200) or a refusal
   POST /tokens/handoff   X-Auth-Token: <token>   {"client": "web"} -> a new access + refresh token for that user
   POST /tokens/refresh   {"refresh_token"}                         -> a new access token
