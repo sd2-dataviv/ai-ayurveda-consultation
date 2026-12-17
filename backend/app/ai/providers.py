@@ -18,6 +18,17 @@ class LLMRefused(LLMError):
     """The provider won't serve this key or model: retrying can't help."""
 
 
+def system_as_user(messages: list[dict]) -> list[dict]:
+    """The INSTAVIV LLM API silently drops system messages and uses its own, so the app's instructions (never diagnose,
+    answer as JSON, ...) would not reach the model. Send them as the opening user message instead."""
+    system = "\n\n".join(m["content"] for m in messages if m["role"] == "system")
+    if not system:
+        return messages
+    return [{"role": "user", "content": "INSTRUCTIONS from the clinic app. Follow them for the whole conversation:\n" + system},
+            {"role": "assistant", "content": "Understood. I will follow these instructions exactly."},
+            *(m for m in messages if m["role"] != "system")]
+
+
 class ChatProvider:
     def __init__(self, name: str, base_url: str, api_key: str, model: str, timeout: float):
         self.name = name
@@ -33,10 +44,11 @@ class ChatProvider:
             # Its guide documents max_tokens (default 512, at most 2048). Hidden reasoning counts towards it, so the
             # default could cut off the answer.
             body["max_tokens"] = min(s.llm_max_completion_tokens, 2048)
+            body["messages"] = system_as_user(messages)
         else:
             body["max_completion_tokens"] = s.llm_max_completion_tokens
-        if s.llm_reasoning_effort and "gpt-oss" in self.model:
-            body["reasoning_effort"] = s.llm_reasoning_effort
+            if s.llm_reasoning_effort and "gpt-oss" in self.model:  # INSTAVIV answers 422 to this setting
+                body["reasoning_effort"] = s.llm_reasoning_effort
         if tools:
             body["tools"] = tools
             body["tool_choice"] = "auto"
@@ -62,10 +74,6 @@ class ChatProvider:
                     log.warning("LLM provider failing: HTTP %s", r.status_code)
                     raise LLMError(f"{self.name} HTTP {r.status_code}")
                 if r.status_code >= 400:
-                    if r.status_code == 422 and body.pop("reasoning_effort", None):
-                        # INSTAVIV answers 422 for a setting it doesn't take; reasoning_effort is the only optional one.
-                        log.warning("LLM refused the request (HTTP 422); trying again without reasoning_effort")
-                        continue
                     try:
                         data = r.json()
                     except ValueError:

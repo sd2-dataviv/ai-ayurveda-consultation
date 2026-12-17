@@ -486,8 +486,8 @@ async def test_a_timed_out_model_call_is_not_retried(monkeypatch):
 
 
 async def test_instaviv_requests_and_refusals(monkeypatch):
-    """The INSTAVIV LLM API takes max_tokens (its default cuts answers at 512), may answer 422 for a setting it
-    doesn't know, and reports errors as {"title", "detail"}. A bad key isn't retried."""
+    """The INSTAVIV LLM API takes max_tokens (its default cuts answers at 512), answers 422 to reasoning_effort, drops
+    system messages, and reports errors as {"title", "detail"}. A bad key isn't retried."""
     import httpx
     import pytest
 
@@ -501,15 +501,18 @@ async def test_instaviv_requests_and_refusals(monkeypatch):
 
     async def strict(self, url, json, headers):
         bodies.append(dict(json))
-        if "reasoning_effort" in json:
-            return httpx.Response(422, json={"title": "Unprocessable", "detail": "unknown field"})
         return httpx.Response(200, json={"choices": [{"message": {"role": "assistant", "content": "ok"}}]})
 
     monkeypatch.setattr(httpx.AsyncClient, "post", strict)
     p = ChatProvider(*s.resolved_llm, timeout=1)
-    assert (await p.chat([{"role": "user", "content": "hi"}]))["content"] == "ok"
-    assert len(bodies) == 2
-    assert bodies[1]["max_tokens"] == 2048 and "max_completion_tokens" not in bodies[1]
+    r = await p.chat([{"role": "system", "content": "Never diagnose."}, {"role": "user", "content": "hi"}])
+    assert r["content"] == "ok"
+    assert len(bodies) == 1
+    assert bodies[0]["max_tokens"] == 2048
+    assert not {"max_completion_tokens", "reasoning_effort"} & set(bodies[0])
+    sent = bodies[0]["messages"]
+    assert [m["role"] for m in sent] == ["user", "assistant", "user"]
+    assert "Never diagnose." in sent[0]["content"] and sent[2]["content"] == "hi"
 
     async def bad_key(self, url, json, headers):
         bodies.append(dict(json))
