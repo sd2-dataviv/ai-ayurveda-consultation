@@ -1,0 +1,128 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>AI Ayurveda Consultation: User Guide</title>
+<style>
+@page{size:A4;margin:17mm 16mm 18mm}
+:root{--g:#47683a;--ink:#2a2421;--mut:#665d55;--line:#dccfbd;--cream:#faf6ee;--red:#9b362b;--amb:#b9772a}
+*{box-sizing:border-box}body{margin:0;font:10.4pt/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink)}
+h1{font-size:21pt;line-height:1.2;margin:0 0 2mm;color:var(--g)}h2{font-size:13pt;margin:6mm 0 1.5mm;break-after:avoid}
+p{margin:0 0 2.6mm}.lead{font-size:11.4pt;color:var(--mut);margin-bottom:4mm}
+section{break-before:page}ol,ul{margin:0 0 3mm;padding-left:6mm}li{margin-bottom:1.3mm}
+figure{margin:3mm 0 4mm;break-inside:avoid}figure img{width:100%;display:block;border:1px solid var(--line);border-radius:2mm}
+figcaption{font-size:8.8pt;color:var(--mut);margin-top:1.2mm}
+table{width:100%;border-collapse:collapse;margin:2mm 0 4mm;font-size:9.8pt}th{background:var(--g);color:#fff;text-align:left;font-weight:600}
+th,td{padding:1.9mm 2.6mm;vertical-align:top}td{border-bottom:1px solid var(--line)}tr{break-inside:avoid}td:first-child{font-weight:600}
+.note{background:#eef3e8;border-left:1.2mm solid var(--g);padding:2.6mm 4mm;margin:3mm 0 4mm;break-inside:avoid}.note p:last-child{margin:0}
+.warn{background:#fbece8;border-color:var(--red)}.two{display:flex;gap:6mm;align-items:flex-start}.two>*{flex:1;margin-top:1mm}
+.phones{display:flex;gap:6mm}.phones figure{flex:1}
+.cover{height:258mm;display:flex;flex-direction:column}.cover .top{background:var(--g);color:#fff;border-radius:3mm;padding:17mm 13mm 13mm}
+.cover h1{color:#fff;font-size:32pt;margin-bottom:3mm}.cover .top p{font-size:13pt;margin:0;opacity:.93}
+.cover .shot{margin:8mm 0}.cover .ver{margin-top:auto;color:var(--mut);font-size:9.4pt}
+p{orphans:3;widows:3}.keep{break-inside:avoid}.crop img{object-fit:cover;object-position:top}.toc{width:100%}.toc td:last-child{color:var(--mut)}
+.tight th,.tight td{padding:1.45mm 2.6mm}.tight h2{margin-top:4.5mm}.phones img{height:96mm;object-fit:cover;object-position:top}</style></head><body>
+
+<div class="cover"><div class="top"><h1>AI Ayurveda Consultation</h1><p>User guide for WorkflowHub</p></div>
+<p class="lead" style="margin-top:7mm">An AI assistant asks patients about their health and constitution and drafts a wellness plan. A registered Vaidya reviews and approves every plan. Patients then book their Panchakarma therapies.</p>
+<table class="toc"><tr><th>If you are…</th><th>Read</th></tr>
+<tr><td>Anyone new to the app</td><td>1. Getting started</td></tr>
+<tr><td>At the front desk</td><td>2. Running a consultation at the clinic</td></tr>
+<tr><td>A Vaidya</td><td>3. Reviewing and approving plans</td></tr>
+<tr><td>A Vaidya or clinic admin</td><td>4. Managing the therapy rooms</td></tr>
+<tr><td>A patient</td><td>5. Consulting from home</td></tr>
+<tr><td>Stuck</td><td>6. Help and common questions</td></tr></table>
+<div class="note warn"><p><strong>Not for emergencies.</strong> For chest pain, difficulty breathing, fainting or thoughts of self-harm, call <strong>112</strong> or go to the nearest hospital. The AI assistant is not a doctor: it does not diagnose illness or prescribe medicines.</p></div>
+<p class="ver">December 2026. The people shown in the screenshots are made up.</p></div>
+
+<section class="tight"><h1>1. Getting started</h1>
+<h2>Open the app</h2>
+<ol><li>Sign in to WorkflowHub.</li><li>Find <strong>AI Ayurveda Consultation</strong> under Applications and click <strong>Open</strong>.</li><li>You are signed in automatically with your WorkflowHub account.</li></ol>
+<p>The first time you open it, you get a <strong>front desk</strong> account, which can run consultations. Vaidya and admin accounts are set up by your clinic.</p>
+<div class="two keep"><div><h2 style="margin-top:2mm">If you see the sign-in page</h2>
+<p>Enter your WorkflowHub email and password, or the clinic account your admin gave you. To switch from one account to another, click <strong>Sign out</strong> at the top right first.</p></div>
+<figure class="crop" style="flex:0 0 52mm;margin-bottom:0"><img src="img/login.png" style="height:38mm;object-position:center"><figcaption>The sign-in page takes either account.</figcaption></figure></div>
+<h2>Who can do what</h2>
+<table><tr><th>Role</th><th>What they do in the app</th></tr>
+<tr><td style="white-space:nowrap">Front desk</td><td>Start consultations on the clinic device; open the herb library</td></tr>
+<tr><td>Vaidya</td><td>Review and approve plans, add herbal formulations, take over conversations, message patients, confirm therapy bookings</td></tr>
+<tr><td>Admin</td><td>Run consultations, see the queue and records, message patients, manage bookings, machines, working hours and holidays. Admins can't approve plans</td></tr>
+<tr><td>Patient</td><td>Consult at the clinic or from home, see their approved plan, book therapies, message the clinic</td></tr></table>
+<h2>How a consultation goes</h2>
+<table><tr><th>Step</th><th>What happens</th></tr>
+<tr><td>1. Identify</td><td>Mobile number and a 6-digit code. New patients add name, date of birth and gender</td></tr>
+<tr><td>2. Concern</td><td>They describe what they'd like help with</td></tr>
+<tr><td>3. Questions</td><td>About 26 on health history, Prakriti (lifelong nature) and Vikriti (how they are now)</td></tr>
+<tr><td style="white-space:nowrap">4–5. Prakriti, Plan</td><td>The app works out the result and drafts a wellness plan</td></tr>
+<tr><td>6. Vaidya review</td><td>A Vaidya approves, changes or rejects the draft</td></tr>
+<tr><td style="white-space:nowrap">7–8. Book, Wrap up</td><td>The patient picks therapy times and gets the approved plan</td></tr></table>
+</section>
+
+<section><h1>2. Running a consultation at the clinic</h1><p class="lead">For the front desk. Sign in on the clinic device, then hand it to the patient.</p>
+<h2>Start</h2><ol><li>Ask the patient to read the welcome page and tick both boxes.</li><li>Press <strong>Start consultation</strong>.</li><li>The patient enters their mobile number, then the code. In demo mode no text message is sent: the code appears in the chat.</li></ol>
+<figure class="crop" style="width:74%"><img src="img/kiosk-consent.png" style="height:68mm;object-position:center 68%"><figcaption>The consultation starts only when both consents are ticked.</figcaption></figure>
+<h2>Answer the questions</h2><p>The patient can answer in any of these ways:</p>
+<ul><li><strong>Tap</strong> one of the suggested answers.</li><li><strong>Type</strong> in their own words and press <strong>Send</strong>.</li><li><strong>Speak:</strong> press the round microphone button. Allow the microphone if the browser asks.</li></ul>
+<p>Press <strong>Voice on</strong> to turn the assistant's voice off, and press it again to turn it back on.</p>
+<figure style="width:74%"><img src="img/kiosk-question.png"><figcaption>The numbers at the top show the step; the bar above the answers shows how many questions are left.</figcaption></figure>
+<div class="keep"><h2>See the result</h2><p>The <strong>Results</strong> tab shows the Prakriti and Vikriti result and the plan. Until a Vaidya approves it, the plan is marked <strong>Draft — awaiting the Vaidya</strong>. The page updates by itself after the review.</p>
+<figure style="width:74%"><img src="img/kiosk-results.png"><figcaption>The result is a guide from the patient's answers, not a diagnosis.</figcaption></figure></div>
+<div class="keep"><h2>Book a therapy</h2><p>When the plan is approved, the assistant offers three times for each therapy. The patient taps one, chooses <strong>Later dates</strong>, types a day such as "Wednesday afternoon", or chooses <strong>Book later</strong>. The time is held until the clinic confirms it.</p>
+<figure style="width:68%"><img src="img/kiosk-booking.png"><figcaption>Therapy times offered after the Vaidya approves.</figcaption></figure></div>
+<h2>Finish</h2><p>Open the approved plan from the green message and use <strong>Print or save as PDF</strong> if the patient wants a copy. Then press <strong>End session</strong> so the next patient starts on a clean screen.</p>
+<div class="keep"><h2>If it becomes urgent</h2>
+<p>If the patient mentions a warning sign such as chest pain, the app tells them to call 112, stops the AI and alerts the Vaidya. <strong>Don't wait for a reply on screen: get help straight away.</strong></p>
+<p>The app also hands the patient to a Vaidya if they ask for a person, are under 18, are pregnant or breastfeeding, or take medicines that need checking.</p>
+<figure style="width:68%"><img src="img/kiosk-emergency.png"><figcaption>The red message shown for a warning sign.</figcaption></figure></div>
+</section>
+
+<section><h1>3. Reviewing and approving plans</h1><p class="lead">For Vaidyas. Your work arrives in the <strong>Review queue</strong>: urgent hand-overs first, then other hand-overs, then drafts in the order they came.</p>
+<h2>Before your first approval</h2><p>Every approved plan shows your name and registration number. If yours is missing, the app asks for it when you open a case.</p>
+<h2>Review a draft</h2><ol><li>Open the patient from the queue.</li><li>Read the conversation and the assessment: concern, medicines, allergies, conditions and dosha result. <strong>Show every answer</strong> opens the full questionnaire.</li><li>Scroll to <strong>Wellness plan</strong>.</li></ol>
+<figure style="width:80%"><img src="img/doctor-case.png"><figcaption>A draft waiting for approval, with the conversation and assessment side by side.</figcaption></figure>
+<h2>Change and approve</h2><ul><li><strong>Remove</strong> anything that doesn't suit the patient.</li><li><strong>Add</strong> diet, lifestyle, yoga, therapies or herbal formulations from the list.</li><li>Type the <strong>dose and instructions</strong> for each formulation. You can't approve without them.</li><li>Press <strong>Approve plan</strong>, or <strong>Approve with my changes</strong> if you edited it.</li><li><strong>Reject and take over</strong> stops the draft and moves the conversation to you.</li></ul>
+<p>Only a Vaidya can add herbal formulations. The AI never suggests them.</p>
+<figure style="width:80%"><img src="img/doctor-editor.png"><figcaption>Adding Triphala churna with a dose before approving.</figcaption></figure>
+<div class="keep"><h2>Take over a conversation</h2><p>Hand-overs have a red edge in the queue, and emergencies are marked <strong>Urgent</strong>. Open one and choose:</p>
+<table><tr><th>Button</th><th>What it does</th></tr><tr><td>Join as (your name)</td><td>You write to the patient directly. The AI stays silent</td></tr><tr><td>Hand back to the AI</td><td>The assistant carries on the consultation</td></tr><tr><td>I'll handle it</td><td>Closes the hand-over; you deal with the patient yourself</td></tr></table>
+<figure style="width:80%"><img src="img/doctor-handover.png"><figcaption>An urgent hand-over. The reason is shown at the top.</figcaption></figure></div>
+<h2>Messages and records</h2><ul><li><strong>Messages:</strong> chats with patients after their consultation. When you write, the AI stops answering until you choose <strong>Hand back to the AI assistant</strong>. Use <strong>New message</strong> to write to any patient.</li><li><strong>Records:</strong> every past consultation. Search by name or mobile number, or filter by outcome.</li></ul>
+<div class="keep"><h2>Herb library</h2><p><strong>Herb library</strong> lists diet, lifestyle, yoga, therapies and formulations with their uses and cautions. Check here for conditions and medicines a formulation doesn't suit.</p>
+<figure class="crop" style="width:80%"><img src="img/library.png" style="height:76mm"><figcaption>Cautions are shown in red. Formulations are marked "Vaidya only".</figcaption></figure></div>
+</section>
+
+<section><h1>4. Managing the therapy rooms</h1><p class="lead">For Vaidyas and admins. Open <strong>Therapy rooms</strong> at the top of the page.</p>
+<figure><img src="img/rooms-calendar.png"><figcaption>One day across all rooms. Striped bookings are tentative: the patient chose them, and the clinic still has to confirm.</figcaption></figure>
+<h2>Confirm bookings</h2><p>Press <strong>Confirm</strong> under <strong>To confirm</strong>. Approved therapies with no time yet are under <strong>To book</strong>: press <strong>Find a time</strong> and pick one.</p>
+<div class="two keep"><div><h2>On the day</h2><ol><li>Click the booking on the calendar.</li><li>Press <strong>Check in</strong> when the patient arrives.</li><li>Tick each item under <strong>Before the therapy</strong>. Use <strong>Not needed</strong> if an item doesn't apply, or <strong>Blocked</strong> if there is a problem.</li><li>Press <strong>Start therapy</strong>. It stays locked until the required items are done.</li><li>Press <strong>Finish</strong> at the end.</li></ol>
+<p>Use <strong>Move</strong> to change the time and <strong>Cancel booking</strong> to free the room.</p>
+<h2>Close a room or add leave</h2><p>Use <strong>Block time</strong> beside the calendar for a room, a Vaidya's leave or a machine. Blocked times aren't offered to patients.</p>
+<h2>Machines, hours and holidays</h2><p>Admins keep these up to date in the second tab. The app offers times only when a room, the machine and, where needed, a Vaidya are all free.</p>
+<h2>Reports</h2><p>See how much the rooms are used and the time between patients, for the dates you choose.</p></div>
+<figure style="flex:0 0 58mm"><img src="img/rooms-panel.png"><figcaption>A confirmed booking and its checklist.</figcaption></figure></div>
+</section>
+
+<section><h1>5. Consulting from home</h1><p class="lead">For patients. Use your phone or computer; you need about 10 minutes.</p>
+<ol><li>Sign in to WorkflowHub, open the app, and add <strong>/my</strong> to the end of its web address. Your clinic can send you this link.</li><li>First visit: choose <strong>New here? Register</strong>, fill in your details and read the consent notice. Next time, choose <strong>Sign in</strong>.</li><li>Enter the 6-digit code.</li><li>Press <strong>Start a new consultation</strong> and answer the questions. Tell the assistant about <strong>all medicines, allergies and health conditions</strong>.</li><li>You can leave while the Vaidya reviews your plan. Come back later and choose <strong>Continue your consultation</strong>.</li><li>Once it's approved, pick your therapy times. They are provisional until the clinic confirms them.</li></ol>
+<div class="phones"><figure><img src="img/phone-register.png"><figcaption>Register once with your mobile number.</figcaption></figure><figure><img src="img/phone-question.png"><figcaption>Tap an answer or type your own.</figcaption></figure><figure><img src="img/phone-home.png"><figcaption>Your Prakriti, therapies and past plans.</figcaption></figure></div>
+<div class="two keep"><div><h2>Your plan</h2><p>The approved plan shows your Prakriti and Vikriti, your therapy times, and your diet, lifestyle and yoga guidance. Any formulation a Vaidya prescribed is listed with its dose. The Vaidya's name and registration number are at the end.</p>
+<p>Follow the plan as written. Take a formulation only if your Vaidya has prescribed it, and tell every doctor you see that you take it.</p>
+<h2>Questions afterwards</h2><p>On your home page, press <strong>Write to the clinic</strong>, or open a past consultation and ask about it.</p>
+<h2>Your consent and data</h2><p>Under <strong>Your consent</strong> you can see what you agreed to and change it at any time. To have your data corrected or erased, write to the clinic.</p></div>
+<figure class="crop" style="flex:0 0 80mm"><img src="img/plan-letter.png" style="height:112mm"><figcaption>The first part of an approved plan.</figcaption></figure></div>
+</section>
+
+<section class="tight"><h1>6. Help and common questions</h1>
+<table><tr><th style="width:36%">What you see</th><th>What to do</th></tr>
+<tr><td>The app asks you to sign in</td><td>Go back to WorkflowHub, sign in again and open the app from there. Or use your WorkflowHub email and password on the page</td></tr>
+<tr><td>You can't see the Review queue</td><td>Your account is a front desk account. Ask your clinic admin for a Vaidya or admin account</td></tr>
+<tr><td>No code arrives by text</td><td>In demo mode the code is shown on screen. Otherwise wait a minute, then ask for a new one. Only 3 codes can be sent in 10 minutes</td></tr>
+<tr><td>The assistant takes a while</td><td>Typed answers usually take 5–20 seconds. The longest wait is after the last question, while the plan is drafted. Tapped answers are quicker</td></tr>
+<tr><td>"Voice only" instead of the talking avatar</td><td>The avatar isn't available just now. The consultation works the same way</td></tr>
+<tr><td>The microphone doesn't work</td><td>Allow the microphone for this site in your browser, or type instead</td></tr>
+<tr><td>"A Vaidya is reviewing the draft plan"</td><td>Nothing is wrong. The page updates by itself when the review is done</td></tr>
+<tr><td>You can't approve a plan</td><td>Check that your registration number is saved and every formulation has a dose</td></tr>
+<tr><td>"Start therapy" is locked</td><td>Check the patient in and finish the required checklist items</td></tr>
+<tr><td>A booking still says "to be confirmed"</td><td>A Vaidya or admin needs to confirm it in Therapy rooms</td></tr></table>
+<h2>Words used in the app</h2>
+<table><tr><th style="width:24%">Word</th><th>Meaning</th></tr>
+<tr><td>Vaidya</td><td>A registered Ayurvedic practitioner</td></tr><tr><td>Prakriti</td><td>Your natural constitution, steady through life</td></tr><tr><td>Vikriti</td><td>How you are at the moment, and what is out of balance</td></tr><tr><td>Dosha</td><td>Vata, Pitta and Kapha, the three qualities used to describe Prakriti and Vikriti</td></tr><tr><td>Agni</td><td>Digestion</td></tr><tr><td>Panchakarma</td><td>A group of Ayurvedic therapies carried out at the clinic</td></tr><tr><td>Formulation</td><td>A herbal preparation that only a Vaidya can prescribe</td></tr></table>
+<h2>Privacy</h2><ul><li>Health answers are kept in the clinic's record and are seen by clinic staff.</li><li>An AI language service processes the conversation to write its replies.</li><li>On a shared clinic device, always press <strong>End session</strong> after each patient.</li></ul>
+<p>Still stuck? Ask your clinic admin, and tell them what you were doing and the message you saw.</p>
+</section></body></html>

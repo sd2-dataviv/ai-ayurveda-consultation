@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "dist" / "ai-ayurveda-consultation.zip"
 INCLUDE = ["node.yaml", "docker-compose.yml", ".env", ".env.example", ".dockerignore", "README.md",
            "backend", "frontend", "docs"]
-SKIP_DIRS = {"node_modules", "dist", "var", "tests", "__pycache__"}
+SKIP_DIRS = {"node_modules", "dist", "var", "tests", "__pycache__", "user-guide"}
 TEXT = {".py", ".ts", ".tsx", ".js", ".json", ".yml", ".yaml", ".toml", ".ini", ".md", ".html", ".css", ".conf", ".mako"}
 
 
